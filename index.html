@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>シンプル電卓</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-calculator"></i> シンプル電卓</h1>
+        
+        <div class="calculator">
+            <!-- 計算結果表示エリア -->
+            <div class="display">
+                <div class="history" id="history"></div>
+                <input type="text" id="result" readonly>
+            </div>
+            
+            <!-- ボタン配置 -->
+            <div class="buttons">
+                <button class="btn clear" onclick="clearAll()">C</button>
+                <button class="btn clear" onclick="clearEntry()">CE</button>
+                <button class="btn operator" onclick="deleteLast()"><i class="fas fa-backspace"></i></button>
+                <button class="btn operator" onclick="appendOperator('/')">/</button>
+                
+                <button class="btn number" onclick="appendNumber('7')">7</button>
+                <button class="btn number" onclick="appendNumber('8')">8</button>
+                <button class="btn number" onclick="appendNumber('9')">9</button>
+                <button class="btn operator" onclick="appendOperator('*')">×</button>
+                
+                <button class="btn number" onclick="appendNumber('4')">4</button>
+                <button class="btn number" onclick="appendNumber('5')">5</button>
+                <button class="btn number" onclick="appendNumber('6')">6</button>
+                <button class="btn operator" onclick="appendOperator('-')">-</button>
+                
+                <button class="btn number" onclick="appendNumber('1')">1</button>
+                <button class="btn number" onclick="appendNumber('2')">2</button>
+                <button class="btn number" onclick="appendNumber('3')">3</button>
+                <button class="btn operator" onclick="appendOperator('+')">+</button>
+                
+                <button class="btn number zero" onclick="appendNumber('0')">0</button>
+                <button class="btn number" onclick="appendDecimal()">.</button>
+                <button class="btn equals" onclick="calculate()">=</button>
+            </div>
+            
+            <!-- 履歴表示エリア -->
+            <div class="history-section">
+                <h3><i class="fas fa-history"></i> 計算履歴</h3>
+                <div id="history-list"></div>
+                <button class="btn clear-history" onclick="clearHistory()">履歴をクリア</button>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-info-circle"></i> 使い方</h3>
+            <p>1. 数字ボタンで数値を入力します</p>
+            <p>2. 演算子ボタン（+, -, ×, /）で計算式を作成します</p>
+            <p>3. 「=」ボタンで計算結果を表示します</p>
+            <p>4. 「C」ですべてクリア、「CE」で現在の入力をクリアします</p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
